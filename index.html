@@ -1,130 +1,524 @@
-<div align="center">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bahauddin Choton · Portfolio</title>
+<meta name="description" content="Bahauddin Choton - CSE student, model, entrepreneur and cinematographer.">
+<style>
+  :root {
+    --bg: #171A21;
+    --bg-2: #202631;
+    --accent: #00BFFF;
+    --accent-2: #2979FF;
+    --text: #F5F7FA;
+    --muted: #AAB4C3;
+    --line: rgba(0, 191, 255, 0.15);
+    --glow: 0 0 18px rgba(0, 191, 255, 0.35);
+  }
 
-<img src="assets/profile.png" width="180" height="180" alt="Bahauddin Choton" style="border-radius: 50%; border: 3px solid #00BFFF; box-shadow: 0 0 18px rgba(0, 191, 255, 0.45);" />
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  section { padding: 96px 24px; }
+  .container { max-width: 1120px; margin: 0 auto; }
+  .eyebrow {
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .section-lead { color: var(--muted); max-width: 640px; margin-bottom: 48px; }
 
-# Bahauddin Choton
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(23, 26, 33, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .container {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 24px;
+  }
+  .logo { font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: var(--muted); font-size: 0.95rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
 
-**Computer Science & Engineering Student · Model · Entrepreneur · Cinematographer**
+  /* BUTTONS */
+  .btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+    transition: all .25s;
+  }
+  .btn:hover, .btn.solid {
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: var(--glow);
+  }
 
-![Typing SVG](https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=20&pause=1200&color=00BFFF&center=true&vCenter=true&width=600&lines=Aspiring+Software+Developer;Founder+%26+CEO;Cinematographer;Building+Brands+%26+Products)
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 120px;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(41, 121, 255, 0.18), transparent 45%),
+      radial-gradient(circle at 10% 80%, rgba(0, 191, 255, 0.12), transparent 40%),
+      var(--bg);
+  }
+  .hero .container {
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.1; margin-bottom: 20px; }
+  .hero h1 span { color: var(--accent); text-shadow: var(--glow); }
+  .hero p.intro { color: var(--muted); font-size: 1.05rem; max-width: 580px; margin-bottom: 32px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
+  .profile-wrap { position: relative; justify-self: center; }
+  .profile-img {
+    width: 100%; max-width: 380px; aspect-ratio: 1 / 1;
+    object-fit: cover; border-radius: 50%;
+    border: 3px solid var(--accent);
+    box-shadow: var(--glow), 0 0 60px rgba(41, 121, 255, 0.25);
+  }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 0.9rem; margin-bottom: 24px;
+  }
+  .status::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); box-shadow: var(--glow);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+  }
+  .about-card {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .about-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+  .about-card .icon { font-size: 1.6rem; margin-bottom: 12px; }
+  .about-card h3 { font-size: 1rem; color: var(--accent); margin-bottom: 6px; }
+  .about-card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* SERVICES / WHAT I DO */
+  .services { background: var(--bg-2); }
+  .service-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .service-item {
+    display: grid; grid-template-columns: 60px 1fr auto; gap: 24px; align-items: center;
+    padding: 28px 8px; border-bottom: 1px solid var(--line);
+    transition: background .25s, padding .25s;
+  }
+  .service-item:hover { background: rgba(0, 191, 255, 0.04); padding-left: 20px; }
+  .service-item .num { color: var(--accent); font-weight: 600; }
+  .service-item h3 { font-size: 1.3rem; margin-bottom: 4px; }
+  .service-item p { color: var(--muted); font-size: 0.95rem; }
+  .service-item .tag { color: var(--accent-2); font-size: 0.85rem; white-space: nowrap; }
+
+  /* VENTURES */
+  .ventures-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+  }
+  .venture {
+    position: relative;
+    background: linear-gradient(160deg, var(--bg-2), var(--bg));
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 36px 28px;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .venture::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at top right, rgba(0,191,255,0.18), transparent 60%);
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  .venture:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--glow); }
+  .venture:hover::after { opacity: 1; }
+  .venture .v-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: grid; place-items: center;
+    background: rgba(0, 191, 255, 0.1);
+    border: 1px solid var(--line);
+    color: var(--accent); margin-bottom: 22px;
+  }
+  .venture .v-icon svg { width: 26px; height: 26px; }
+  .venture .v-role {
+    color: var(--accent-2); font-size: 0.8rem;
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .venture h3 { font-size: 1.4rem; margin-bottom: 8px; }
+  .venture .v-type { color: var(--accent); font-size: 0.95rem; margin-bottom: 12px; }
+  .venture p { color: var(--muted); font-size: 0.95rem; }
+
+  /* VISION */
+  .vision { background: var(--bg-2); text-align: center; }
+  .vision blockquote {
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 500; max-width: 860px; margin: 0 auto;
+    line-height: 1.5;
+  }
+  .vision blockquote span { color: var(--accent); }
+
+  /* TECH */
+  .badges { display: flex; flex-wrap: wrap; gap: 12px; }
+  .badges img { height: 30px; }
+  .tech-note { margin-top: 24px; color: var(--muted); font-size: 0.9rem; }
+
+  /* STATS */
+  .stats { display: grid; gap: 20px; justify-items: center; }
+  .stats img { max-width: 100%; border-radius: 14px; box-shadow: var(--glow); }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 16px; padding: 20px 22px;
+    transition: all .25s;
+  }
+  .contact-link:hover {
+    border-color: var(--accent); box-shadow: var(--glow); transform: translateY(-3px);
+  }
+  .contact-link .c-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: rgba(0, 191, 255, 0.1); color: var(--accent); flex-shrink: 0;
+  }
+  .contact-link .c-icon svg { width: 22px; height: 22px; }
+  .contact-link small { display: block; color: var(--muted); font-size: 0.8rem; }
+  .contact-link strong { font-weight: 600; word-break: break-all; }
+
+  /* MOTTO + FOOTER */
+  .motto {
+    text-align: center;
+    padding: 80px 24px;
+    border-top: 1px solid var(--line);
+  }
+  .motto p {
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(0, 191, 255, 0.2);
+  }
+  footer {
+    text-align: center; color: var(--muted); font-size: 0.85rem;
+    padding: 28px 24px; border-top: 1px solid var(--line);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 860px) {
+    .hero .container { grid-template-columns: 1fr; text-align: center; }
+    .hero p.intro { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .status { justify-content: center; }
+    .profile-wrap { order: -1; }
+    .service-item { grid-template-columns: 40px 1fr; }
+    .service-item .tag { grid-column: 2; }
+    .nav-links { gap: 16px; }
+    .nav-links a:not(.keep) { display: none; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 72px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <a href="#home" class="logo">BC.</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">Ventures</a>
+      <a href="#vision">Vision</a>
+      <a href="#stats">Stats</a>
+      <a href="#contact" class="keep">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container">
+    <div>
+      <div class="status">Available for new projects</div>
+      <h1>Bahauddin <span>Choton</span></h1>
+      <p class="intro">
+        I'm a Computer Science and Engineering (CSE) student, model, entrepreneur, cinematographer,
+        and creative professional with a passion for technology, innovation, and business.
+        Currently, I'm exploring the world of software development while building and managing
+        multiple ventures across technology, media, and hospitality.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn solid">Start a project</a>
+        <a href="#work" class="btn">See my ventures</a>
+      </div>
+    </div>
+    <div class="profile-wrap">
+      <img class="profile-img" src="assets/profile.png" alt="Portrait of Bahauddin Choton">
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="eyebrow">About</div>
+    <h2 class="section-title">About Me</h2>
+    <p class="section-lead">A snapshot of what I study, build and create.</p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="icon">🎓</div>
+        <h3>Education</h3>
+        <p>Studying Computer Science &amp; Engineering (CSE)</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">💻</div>
+        <h3>Aspiration</h3>
+        <p>Aspiring Software Developer &amp; Tech Entrepreneur</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">📸</div>
+        <h3>Modeling</h3>
+        <p>Working as a Model</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">☕</div>
+        <h3>Hospitality</h3>
+        <p>Founder &amp; Owner of De Promise Cafe</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🎬</div>
+        <h3>Creative Media</h3>
+        <p>Founder &amp; CEO of The Visual Dept. — A Creative Media Agency</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🏗️</div>
+        <h3>Software</h3>
+        <p>Founder &amp; CEO of The Synapse Dept. — A Software Development &amp; Digital Solutions Agency</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🎥</div>
+        <h3>Passion</h3>
+        <p>Passionate about Cinematography, Creativity, and Visual Storytelling</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🌱</div>
+        <h3>Interests</h3>
+        <p>Technology, Entrepreneurship, Innovation &amp; Business Development</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="eyebrow">Services</div>
+    <h2 class="section-title">What I Do</h2>
+    <p class="section-lead">Creative, technical and business work, under one vision.</p>
+
+    <div class="service-list">
+      <div class="service-item">
+        <div class="num">01</div>
+        <div>
+          <h3>Cinematography</h3>
+          <p>Visual storytelling with mood, light and craft.</p>
+        </div>
+        <div class="tag">Creative</div>
+      </div>
+      <div class="service-item">
+        <div class="num">02</div>
+        <div>
+          <h3>Software Development</h3>
+          <p>Learning and building software products and digital solutions.</p>
+        </div>
+        <div class="tag">Technology</div>
+      </div>
+      <div class="service-item">
+        <div class="num">03</div>
+        <div>
+          <h3>Brand &amp; Media Production</h3>
+          <p>Creative media and production through The Visual Dept.</p>
+        </div>
+        <div class="tag">Media</div>
+      </div>
+      <div class="service-item">
+        <div class="num">04</div>
+        <div>
+          <h3>Business &amp; Entrepreneurship</h3>
+          <p>Founding and running ventures across hospitality and technology.</p>
+        </div>
+        <div class="tag">Business</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENTURES -->
+<section id="work">
+  <div class="container">
+    <div class="eyebrow">Ventures</div>
+    <h2 class="section-title">My Ventures</h2>
+    <p class="section-lead">Three businesses across hospitality, media and software.</p>
+
+    <div class="ventures-grid">
+      <div class="venture">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <div class="v-role">Founder &amp; Owner</div>
+        <h3>De Promise Cafe</h3>
+        <div class="v-type">Hospitality &amp; Restaurant Business</div>
+        <p>A cafe built around good coffee, a welcoming space and a memorable experience for every guest.</p>
+      </div>
+
+      <div class="venture">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg>
+        </div>
+        <div class="v-role">Founder &amp; CEO</div>
+        <h3>The Visual Dept.</h3>
+        <div class="v-type">Creative Media &amp; Production Agency</div>
+        <p>A creative agency producing cinematic brand films, visual content and storytelling for businesses.</p>
+      </div>
+
+      <div class="venture">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="v-role">Founder &amp; CEO</div>
+        <h3>The Synapse Dept.</h3>
+        <div class="v-type">Software Development &amp; Digital Solutions Agency</div>
+        <p>A software and digital solutions agency focused on building practical, modern products for clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision" id="vision">
+  <div class="container">
+    <div class="eyebrow">Vision</div>
+    <h2 class="section-title" style="margin-bottom:32px">My Vision</h2>
+    <blockquote>
+      “To combine <span>technology</span>, <span>creativity</span>, <span>cinematography</span>, and <span>entrepreneurship</span> to build meaningful brands, develop innovative products, and create impactful businesses.”
+    </blockquote>
+  </div>
+</section>
+
+<!-- TECH -->
+<section>
+  <div class="container">
+    <div class="eyebrow">Tools</div>
+    <h2 class="section-title">Technologies &amp; Tools</h2>
+    <p class="section-lead">Tools I use or am actively learning.</p>
+    <div class="badges">
+      <img src="https://img.shields.io/badge/GitHub-171A21?style=for-the-badge&logo=github&logoColor=00BFFF" alt="GitHub">
+      <img src="https://img.shields.io/badge/Git-171A21?style=for-the-badge&logo=git&logoColor=00BFFF" alt="Git">
+      <img src="https://img.shields.io/badge/Premiere_Pro-171A21?style=for-the-badge&logo=adobepremierepro&logoColor=00BFFF" alt="Premiere Pro">
+      <img src="https://img.shields.io/badge/Photoshop-171A21?style=for-the-badge&logo=adobephotoshop&logoColor=00BFFF" alt="Photoshop">
+    </div>
+    <p class="tech-note">Edit this list to match the tools you have confirmed.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="services">
+  <div class="container">
+    <div class="eyebrow">Stats</div>
+    <h2 class="section-title">GitHub Statistics</h2>
+    <p class="section-lead">Replace YOUR_USERNAME below with your GitHub username.</p>
+    <div class="stats">
+      <img src="https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=midnight-purple&hide_border=true&bg_color=171A21&title_color=00BFFF&icon_color=2979FF&text_color=F5F7FA" alt="GitHub Stats">
+      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=midnight-purple&hide_border=true&bg_color=171A21&title_color=00BFFF&text_color=F5F7FA" alt="Top Languages">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="eyebrow">Contact</div>
+    <h2 class="section-title">Let's talk</h2>
+    <p class="section-lead">Reach out for collaborations, projects or just a conversation.</p>
+
+    <div class="contact-grid">
+      <a class="contact-link" href="https://wa.me/bahauddin__choton?s=p" target="_blank" rel="noopener">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.1-1.3c1.5.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        </div>
+        <div><small>WhatsApp</small><strong>Chat with me</strong></div>
+      </a>
+
+      <a class="contact-link" href="https://www.instagram.com/baha_choton?lqvp=bGNpOTJ4ZHhjNW44&utm_source=qr" target="_blank" rel="noopener">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </div>
+        <div><small>Instagram</small><strong>@baha_choton</strong></div>
+      </a>
+
+      <a class="contact-link" href="https://www.facebook.com/share/1EbmCApSLK/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+        </div>
+        <div><small>Facebook</small><strong>Connect on Facebook</strong></div>
+      </a>
+
+      <a class="contact-link" href="mailto:bahachoton@gmail.com">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div><small>Email</small><strong>bahachoton@gmail.com</strong></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MOTTO -->
+<div class="motto">
+  <p>“Dream big. Build boldly. Create with purpose.”</p>
 </div>
 
----
+<footer>
+  © Bahauddin Choton · Dhaka, Bangladesh · <a href="#home" style="color:var(--accent)">Back to top ↑</a>
+</footer>
 
-## 👋 Introduction
-
-> I'm a Computer Science and Engineering (CSE) student, model, entrepreneur, cinematographer, and creative professional with a passion for technology, innovation, and business.
->
-> Currently, I'm exploring the world of software development while building and managing multiple ventures across technology, media, and hospitality.
-
----
-
-## 🧭 About Me
-
-| | |
-|---|---|
-| 🎓 **Education** | Studying Computer Science & Engineering (CSE) |
-| 💻 **Aspiration** | Software Developer & Tech Entrepreneur |
-| 📸 **Modeling** | Working as a Model |
-| ☕ **Hospitality** | Founder & Owner of De Promise Cafe |
-| 🎬 **Creative Media** | Founder & CEO of The Visual Dept. |
-| 🏗️ **Software** | Founder & CEO of The Synapse Dept. |
-| 🎥 **Passion** | Cinematography, Creativity, and Visual Storytelling |
-| 🌱 **Interests** | Technology, Entrepreneurship, Innovation & Business Development |
-
----
-
-## 🎯 What I Do
-
-![Cinematography](https://img.shields.io/badge/Cinematography-171A21?style=for-the-badge&logo=adobepremierepro&logoColor=00BFFF)
-![Entrepreneurship](https://img.shields.io/badge/Entrepreneurship-171A21?style=for-the-badge&logoColor=00BFFF)
-![Software Development](https://img.shields.io/badge/Software_Development-171A21?style=for-the-badge&logo=github&logoColor=00BFFF)
-![Modeling](https://img.shields.io/badge/Modeling-171A21?style=for-the-badge&logoColor=00BFFF)
-
----
-
-## 🚀 My Ventures
-
-<table>
-<tr>
-<td width="33%" align="center">
-
-### ☕ De Promise Cafe
-**Hospitality & Restaurant Business**
-
-Founder & Owner
-
-</td>
-<td width="33%" align="center">
-
-### 🎬 The Visual Dept.
-**Creative Media & Production Agency**
-
-Founder & CEO
-
-</td>
-<td width="33%" align="center">
-
-### 🏗️ The Synapse Dept.
-**Software Development & Digital Solutions Agency**
-
-Founder & CEO
-
-</td>
-</tr>
-</table>
-
----
-
-## 🔭 My Vision
-
-> To combine technology, creativity, cinematography, and entrepreneurship to build meaningful brands, develop innovative products, and create impactful businesses.
-
----
-
-## 🛠️ Technologies & Tools
-
-I'm learning and exploring the technologies below. Badges show tools I use or am actively learning, not claimed expertise.
-
-![GitHub](https://img.shields.io/badge/GitHub-171A21?style=flat-square&logo=github&logoColor=00BFFF)
-![Git](https://img.shields.io/badge/Git-171A21?style=flat-square&logo=git&logoColor=00BFFF)
-![Adobe Premiere Pro](https://img.shields.io/badge/Premiere_Pro-171A21?style=flat-square&logo=adobepremierepro&logoColor=00BFFF)
-![Adobe Photoshop](https://img.shields.io/badge/Photoshop-171A21?style=flat-square&logo=adobephotoshop&logoColor=00BFFF)
-
-*Edit this list to match the tools you have confirmed.*
-
----
-
-## 📊 GitHub Statistics
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=midnight-purple&hide_border=true&bg_color=171A21&title_color=00BFFF&icon_color=2979FF&text_color=F5F7FA" alt="GitHub Stats" />
-
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=midnight-purple&hide_border=true&bg_color=171A21&title_color=00BFFF&text_color=F5F7FA" alt="Top Languages" />
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=YOUR_USERNAME&theme=midnight-purple&hide_border=true&background=171A21&ring=00BFFF&fire=2979FF&currStreakLabel=00BFFF" alt="Streak" />
-
-</div>
-
----
-
-## 📬 Connect With Me
-
-<div align="center">
-
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-171A21?style=for-the-badge&logo=whatsapp&logoColor=00BFFF)](https://wa.me/bahauddin__choton?s=p)
-[![Instagram](https://img.shields.io/badge/Instagram-171A21?style=for-the-badge&logo=instagram&logoColor=00BFFF)](https://www.instagram.com/baha_choton?lqvp=bGNpOTJ4ZHhjNW44&utm_source=qr)
-[![Facebook](https://img.shields.io/badge/Facebook-171A21?style=for-the-badge&logo=facebook&logoColor=2979FF)](https://www.facebook.com/share/1EbmCApSLK/?mibextid=wwXIfr)
-[![Gmail](https://img.shields.io/badge/Gmail-171A21?style=for-the-badge&logo=gmail&logoColor=00BFFF)](mailto:bahachoton@gmail.com)
-
-</div>
-
----
-
-<div align="center">
-
-### ✦ *"Dream big. Build boldly. Create with purpose."* ✦
-
-</div>
+</body>
+</html>
